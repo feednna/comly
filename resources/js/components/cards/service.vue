@@ -4,7 +4,7 @@ import { Link } from '@inertiajs/vue3'
 const props = defineProps([
   'title',
   'img',
-  'url',
+  'slug',
   'disabled'
 ])
 
@@ -12,7 +12,7 @@ import Arrow from '~/assets/icons/arrow-right.svg'
 </script>
 
 <template>
-  <Link :class="disabled ? 'card-service_disabled' : ''" :href="url" class="card-service">
+  <Link :class="disabled ? 'card-service_disabled' : ''" :href="slug" class="card-service">
     <p class="card-service__title" v-html="title"></p>
     <Arrow class="card-service__icon"/>
     <div class="card-service__img-block">

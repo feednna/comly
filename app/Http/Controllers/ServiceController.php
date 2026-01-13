@@ -11,15 +11,8 @@ class ServiceController extends Controller
 {
     public function index()
     {
-        // Берём все услуги из базы
-         $services = Service::where('active', true)->get();
-        //$services = Service::active()->get();
-
-        // resourse //
-
-        //dd($services->toResourceCollection());
-
-        // Формируем данные для фронтенда
+        $services = Service::where('active', true)->get();
+       
         $groupTag = [
             'dataMain' => [
                 'title' => ['Услуги'],
@@ -28,7 +21,7 @@ class ServiceController extends Controller
             'cardServiceData' => $services->map(function($service) {
                 return [
                     'title' => $service->title,
-                    'url' => $service->url,
+                    'slug' => '/services/' . $service->slug,
                     'img' =>$service->img ? asset($service->img) : null,
                     'active' => (bool) $service->active,
                 ];
@@ -37,6 +30,25 @@ class ServiceController extends Controller
 
         return Inertia::render('services/index', [
             'groupTag' => $groupTag
+        ]);
+    }
+
+    public function show($slug)
+    {
+        dd($slug);
+        $service = Service::with('advantages', 'accordionSteps', 'accordions', 'techs', 'standards', 'prices', 'cooperations', 'wwdBlocks')->where('slug', $slug)->first();
+
+        $service->advantages = $service->advantages->map(function($advantage) {
+            return [
+                'title' => $advantage->title,
+                'icon' => $advantage->icon ? asset('storage/' . $advantage->icon) : null,
+                'description' => $advantage->description,
+            ];
+        }) ?? [];
+        
+        
+        return Inertia::render('services/show', [
+            'service' => $service
         ]);
     }
 }

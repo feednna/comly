@@ -48,7 +48,7 @@ class Service extends Resource
         return [
             ID::make()->sortable(),
             Text::make('Title'),
-            Slug::make('URL')->from('title'),
+            Slug::make('Slug')->from('title'),
 //            Text::make('Description')->hideFromIndex(),
             Boolean::make('Active'),
 

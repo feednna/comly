@@ -15,7 +15,7 @@ type DataMain = {
 
 type CardServiceItem = {
     title: string
-    url: string
+    slug: string
     img: string
     active: boolean
 }
@@ -30,7 +30,7 @@ const cardServiceData = page.props.groupTag.cardServiceData as CardServiceItem[]
   <Layout :topLarge="true" :title="dataMain.title" :description="dataMain.description" class="services-page">
     <div class="services-page__cards page-fit-block">
       <CardService v-for="item in cardServiceData" :active="item.active" :img="item.img"
-                   :title="item.title" :url="item.url"/>
+                   :title="item.title" :slug="item.slug"/>
     </div>
     <Form />
   </Layout>
