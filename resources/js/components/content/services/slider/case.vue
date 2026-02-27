@@ -5,7 +5,6 @@ import { ref } from 'vue'
 import CardCase from '@/components/cards/case.vue'
 import SliderPag from '~/assets/icons/slider-pag.svg'
 
-// ✅ Типизация карточки
 interface CardCaseItem {
     title: string
     url: string
@@ -13,7 +12,6 @@ interface CardCaseItem {
     tag: string
 }
 
-// ✅ Принимаем контент как проп
 const props = defineProps<{
     data: CardCaseItem[]
 }>()

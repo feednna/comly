@@ -42,6 +42,10 @@ const activeIndex = ref(0);
 const onSlideChange = (swiperInstance: any) => {
     activeIndex.value = swiperInstance.realIndex;
 };
+
+const formatList = (list: string): string[] => {
+  return list .split (/\r?\n/) .map(item => item.trim()) .filter(Boolean);
+}
 </script>
 
 <template>
@@ -86,7 +90,7 @@ const onSlideChange = (swiperInstance: any) => {
                     <div class="wwd-block__content">
                         <p class="wwd-block__content-title">{{ item.title }}</p>
                         <ul class="wwd-block__list">
-                            <li v-for="(i, liIdx) in item.list" :key="liIdx" class="wwd-block__list-item">
+                            <li v-for="(i, liIdx) in formatList(item.list)" :key="liIdx" class="wwd-block__list-item">
                                 {{ i }}
                             </li>
                         </ul>
@@ -202,7 +206,7 @@ const onSlideChange = (swiperInstance: any) => {
   flex-direction: row
   justify-content: space-between
   width: 100%
-  height: fit-content !important
+  height: unset
   align-items: center
 
 .wwd-block__case-swiper .swiper-slide
@@ -280,4 +284,9 @@ const onSlideChange = (swiperInstance: any) => {
     width: 133px
     height: 133px
     border-radius: 20px
+
+  .wwd-block__swiper .swiper-slide 
+    min-height: 200px !important
+    box-sizing: border-box
+
 </style>

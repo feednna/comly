@@ -28,4 +28,8 @@ class ServiceAccordion extends Resource
 
     public static function label() { return 'Аккордеоны FAQ'; }
     public static function singularLabel() { return 'Аккордеон FAQ'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

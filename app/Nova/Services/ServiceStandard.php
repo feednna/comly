@@ -38,4 +38,8 @@ class ServiceStandard extends Resource
 
     public static function label() { return 'Стандарты'; }
     public static function singularLabel() { return 'Стандарт'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

@@ -13,21 +13,17 @@ class CasesController extends Controller
 {
     public function index()
     {
-        // Получаем все кейсы
-        $cases = Cases::with(['tags'])->orderBy('sort')->get();
+        $cases = Cases::with(['services'])->orderBy('sort')->get();
 
-        // Группировка тегов по типам и отраслям
-        $groupTag = CaseFilter::with('tags')->get()->map(function($filter) {
+        $groupTag = CaseFilter::with('services')->get()->map(function($filter) {
             return [
                 'title' => $filter->title,
                 'type' => $filter->type,
-                'tags' => $filter->tags->map(function($tag) {
-                    return [
-                        'name' => $tag->name,
-                        'link' => $tag->link,
-                        'active' => false
-                    ];
-                })->toArray()
+                'tags' => $case->services->map(fn($service) => [
+                    'id' => $service->id,
+                    'title' => $service->title,
+                    'slug' => $service->slug,
+                ])->toArray(),
             ];
         })->toArray();
 
@@ -39,14 +35,14 @@ class CasesController extends Controller
                 'url' => route('cases.show', $case->slug),
                 'slug' => $case->slug,
                 'img' => $case->img ? asset('storage/' . $case->img) : null,
-
 //                'img' => $case->img,
-                'tags' => $case->tags->map(function($tag) {
-                    return [
-                        'title' => $tag->title,
-                        'url' => $tag->url
-                    ];
-                })->toArray()
+                    // dd($case),
+
+                'tags' => $case->services->map(fn($service) => [
+                    'id' => $service->id,
+                    'title' => $service->title,
+                    'slug' => $service->slug,
+                ])->toArray(),
             ];
         })->toArray();
 

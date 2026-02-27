@@ -2,10 +2,10 @@
 import Button from '@/components/elements/button.vue'
 import AnimText from '@/components/animation/text.vue'
 import {useProjectModalStore} from '@/store/header/projectModal.ts'
-import {onMounted, ref} from "vue";
+import {onMounted, ref, watch, onUnmounted} from "vue";
 
 const projectModalStore = useProjectModalStore()
-const blockRef = ref(null)
+// const blockRef = ref(null)
 const isVisible = ref(false)
 const lines = [
   'Обсудим ваши задачи',
@@ -24,22 +24,27 @@ const openModal = () => {
   projectModalStore.toggleModal(true)
 }
 
-onMounted(() => {
-  const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          isVisible.value = true
-        }
-      },
-      {threshold: 0.5}
-  )
-  if (blockRef.value) {
-    setTimeout(() => {
-      observer?.observe(blockRef.value)
-    }, 1000)
+const blockRef = ref<HTMLElement | null>(null)
+let observer: IntersectionObserver | null = null
 
-  }
+watch(blockRef, (el) => {
+  if (!el) return
+
+  observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        isVisible.value = true
+      }
+    },
+    { threshold: 0.5 }
+  )
+
+  observer.observe(el)
 })
+onUnmounted(() => {
+  observer?.disconnect()
+})
+
 
 import PenIcon from '~/assets/icons/stylus.svg'
 </script>

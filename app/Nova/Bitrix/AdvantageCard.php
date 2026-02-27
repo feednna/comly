@@ -19,6 +19,7 @@ class AdvantageCard extends Resource
 
     public function fields(Request $request)
     {
+        
         return [
             ID::make()->sortable(),
             Number::make('Group ID', 'group_id')->rules('required')->sortable(),
@@ -41,4 +42,8 @@ class AdvantageCard extends Resource
 
     public static function label() { return 'Карточки преимуществ (группы)'; }
     public static function singularLabel() { return 'Карточка преимущества'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

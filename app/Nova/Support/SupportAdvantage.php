@@ -14,7 +14,14 @@ class SupportAdvantage extends Resource
     public static $title = 'title';
     public static $group = 'Техподдержка';
 
-    public function fields(Request $request)
+/*************  ✨ Windsurf Command ⭐  *************/
+/**
+ * Get the fields displayed by the resource.
+ *
+ * @param  \Illuminate\Http\Request  $request
+ * @return array
+ */
+/*******  0bdaeeef-9213-4946-88e1-a0d24a553406  *******/    public function fields(Request $request)
     {
         return [
             ID::make()->sortable(),
@@ -38,4 +45,8 @@ class SupportAdvantage extends Resource
     }
     public static function label() { return 'Преимущества'; }
     public static function singularLabel() { return 'Преимущество'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

@@ -20,7 +20,7 @@ class ServicePrice extends Resource
     {
         return [
             ID::make()->sortable(),
-            BelongsTo::make('Service'),
+            // BelongsTo::make('Service'),
             Text::make('Title'),
             Textarea::make('Description'),
 
@@ -38,4 +38,8 @@ class ServicePrice extends Resource
 
     public static function label() { return 'Цены / Пакеты'; }
     public static function singularLabel() { return 'Цена / Пакет'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

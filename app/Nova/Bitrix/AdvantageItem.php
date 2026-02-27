@@ -25,4 +25,8 @@ class AdvantageItem extends Resource
 
     public static function label() { return 'Пункты карточки (items)'; }
     public static function singularLabel() { return 'Пункт карточки'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

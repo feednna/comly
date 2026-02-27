@@ -26,4 +26,8 @@ class Price extends Resource
 
     public static function label() { return 'Прайс-позиции'; }
     public static function singularLabel() { return 'Позиция прайса'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

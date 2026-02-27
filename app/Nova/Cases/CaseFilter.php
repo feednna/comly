@@ -27,4 +27,8 @@ class CaseFilter extends Resource
             HasMany::make('Tags', 'tags', CaseFilterTag::class),
         ];
     }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

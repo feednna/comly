@@ -34,4 +34,8 @@ class AdvantageSimple extends Resource
 
     public static function label() { return 'Преимущества (блок simple)'; }
     public static function singularLabel() { return 'Преимущество (simple)'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

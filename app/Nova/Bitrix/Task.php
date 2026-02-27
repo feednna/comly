@@ -25,4 +25,8 @@ class Task extends Resource
 
     public static function label() { return 'Задачи / что делаем'; }
     public static function singularLabel() { return 'Задача'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

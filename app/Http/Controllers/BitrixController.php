@@ -33,42 +33,39 @@ class BitrixController extends Controller
         ];
 
 
-    // Преимущества простые — сортировка по id
-    $cardAdvantageSimpleData = AdvantageSimple::orderBy('id')->get()->map(function($adv){
-        return [
-            'title' => $adv->title,
-            'icon' => $adv->icon ? asset('storage/' . $adv->icon) : null,
-        ];
-    })->toArray();
-
-    // Преимущества карточки с группировкой — сортировка по order есть
-    $cards = AdvantageCard::with('items')->orderBy('group_id')->orderBy('order')->get();
-    $groupedCards = $cards->groupBy('group_id')->map(function($group){
-        return $group->map(function($card){
+        $cardAdvantageSimpleData = AdvantageSimple::orderBy('id')->get()->map(function($adv){
             return [
-                'image' => $card->image ? asset('storage/' . $card->image) : null,
-                'title' => $card->title,
-                'icon' => $card->icon ? asset('storage/' . $card->icon) : null,
-                'items' => $card->items->map(fn($it) => $it->value)->toArray(),
+                'title' => $adv->title,
+                'icon' => $adv->icon ? asset('storage/' . $adv->icon) : null,
             ];
         })->toArray();
-    })->toArray();
-    $cardAdvantageData = array_values($groupedCards);
-        $cardTaskData = Task::orderBy('id')->get()->map(function($t){
-            return [
-                'title' => $t->title,
-                'description' => $t->description,
-                ];
-        })->toArray();
 
-    // Цены — сортировка по id
-    $cardPriceData = Price::orderBy('id')->get()->map(function($p){
-        return [
-            'title' => $p->title,
-            'time' => $p->time,
-            'value' => $p->value,
-        ];
-    })->toArray();
+        $cards = AdvantageCard::with('items')->orderBy('group_id')->orderBy('order')->get();
+        $groupedCards = $cards->groupBy('group_id')->map(function($group){
+            return $group->map(function($card){
+                return [
+                    'image' => $card->image ? asset('storage/' . $card->image) : null,
+                    'title' => $card->title,
+                    'icon' => $card->icon ? asset('storage/' . $card->icon) : null,
+                    'items' => $card->items->map(fn($it) => $it->value)->toArray(),
+                ];
+            })->toArray();
+        })->toArray();
+        $cardAdvantageData = array_values($groupedCards);
+            $cardTaskData = Task::orderBy('id')->get()->map(function($t){
+                return [
+                    'title' => $t->title,
+                    'description' => $t->description,
+                    ];
+            })->toArray();
+
+        $cardPriceData = Price::orderBy('id')->get()->map(function($p){
+            return [
+                'title' => $p->title,
+                'time' => $p->time,
+                'value' => $p->value,
+            ];
+        })->toArray();
 
         $cardData = Cases::with('tags')->orderBy('sort')->get()->map(function($case) {
             return [

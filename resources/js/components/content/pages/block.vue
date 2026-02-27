@@ -1,28 +1,32 @@
-<script setup>
-const props = defineProps([
-  'small',
-  'title',
-  'noGap',
-  'noGapMobile',
-  'column'
-])
+<script setup lang="ts">
+const props = defineProps<{
+  small?: boolean
+  title?: string
+  noGap?: boolean
+  noGapMobile?: boolean
+  column?: boolean
+  noTitle?: boolean
+}>()
 </script>
 
 <template>
-  <div :class="small ? 'page-block_small' : ''" class="page-block">
-    <div class="page-block__title-block">
+  <div :class="small ? 'page-block_small' : ''" class="page-block page-fit-block">
+    <div v-if="!noTitle" class="page-block__title-block">
       <h2 class="page-block__title">{{ title }}</h2>
       <slot name="subtitle"></slot>
     </div>
+
     <div
-        :class="[noGap && 'page-block__content_no-gap',
-        noGapMobile && 'page-block__content_no-gap-mobile',
-        column && 'page-block__content_column']"
-        class="page-block__content">
+      :class="[noGap && 'page-block__content_no-gap',
+               noGapMobile && 'page-block__content_no-gap-mobile',
+               column && 'page-block__content_column']"
+      class="page-block__content"
+    >
       <slot name="content"></slot>
     </div>
   </div>
 </template>
+
 
 <style lang="sass">
 @use '~/sass/styles/color'

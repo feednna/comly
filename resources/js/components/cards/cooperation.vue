@@ -1,24 +1,47 @@
-<script setup>
-const props = defineProps([
-    'title',
-    'img',
-    'content'
-])
+<script setup lang="ts">
+import { computed } from 'vue'
+
+const props = defineProps<{
+  title: string
+  img: string
+  content: any
+}>()
+
+// Преобразуем JSON-строку в массив
+const contentBlocks = computed(() => {
+  if (!props.content) return []
+  if (typeof props.content === 'string') {
+    try {
+      return JSON.parse(props.content)
+    } catch {
+      return []
+    }
+  }
+  return props.content
+})
 </script>
 
 <template>
 <div class="card-cooperation">
   <div class="card-cooperation__circle"></div>
   <img :src="img" alt="" class="card-cooperation__img">
-  <p class="card-cooperation__title">{{title}}</p>
-  <div class="card-cooperation__content" v-for="(item, idx) in content" :key="idx">
-    <p class="card-cooperation__content-title">{{item.title}}</p>
-    <ul class="card-cooperation__content-list">
-      <li class="card-cooperation__content-list-item" v-for="(i, k) in item.description" :key="k">{{i}}</li>
+  <p class="card-cooperation__title">{{ title }}</p>
+
+  <div v-for="(block, idx) in contentBlocks" :key="idx" class="card-cooperation__content">
+    <p v-if="block.title" class="card-cooperation__content-title">{{ block.title }}</p>
+    <ul v-if="block.description?.length" class="card-cooperation__content-list">
+      <li 
+        v-for="(item, i) in block.description" 
+        :key="i" 
+        class="card-cooperation__content-list-item"
+      >
+        {{ item }}
+      </li>
     </ul>
   </div>
 </div>
 </template>
+
 
 <style lang="sass">
 @use '~/sass/styles/color'

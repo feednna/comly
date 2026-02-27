@@ -22,11 +22,27 @@ class ServiceTech extends Resource
             ID::make()->sortable(),
             BelongsTo::make('Service'),
             Text::make('Title'),
-            Textarea::make('Tags')->help('Через запятую')->alwaysShow(),
+            // Textarea::make('Tags')
+            //     ->help('Через запятую')
+            //     ->alwaysShow()
+            //     ->resolveUsing(function ($value) {
+            //         return is_string($value) ? explode(',', $value) : $value;
+            //     })
+            //     ->fillUsing(function ($request, $model, $attribute, $requestAttribute) {
+            //         $input = $request->get($requestAttribute);
+            //         $model->$attribute = is_array($input) ? implode(',', $input) : $input;
+            //     }),
+            Textarea::make('Tags')
+                ->help('Через запятую')
+                ->alwaysShow(),
             Textarea::make('Description')->hideFromIndex(),
         ];
     }
 
     public static function label() { return 'Технологии'; }
     public static function singularLabel() { return 'Технология'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

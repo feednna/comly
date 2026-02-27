@@ -9,6 +9,8 @@ use Laravel\Nova\Fields\HasMany;
 use Illuminate\Http\Request;
 use Laravel\Nova\Resource;
 use Laravel\Nova\Fields\Image;
+use Laravel\Nova\Fields\BelongsToMany;
+
 
 class Cases extends Resource
 {
@@ -31,7 +33,12 @@ class Cases extends Resource
                 ->updateRules('nullable', 'image')
                 ->help('Загружайте картинку кейса'),
             Boolean::make('Active')->default(true),
-            HasMany::make('Tags', 'tags', CaseTag::class),
+            BelongsToMany::make(
+                'Услуги',
+                'services',
+                \App\Nova\Service::class
+            ),
+            // HasMany::make('Tags', 'tags', CaseTag::class),
             HasMany::make('Detail Blocks', 'detailBlocks', CaseDetailBlock::class),
             HasMany::make('Recommends', 'recommends', CaseRecommend::class),
         ];

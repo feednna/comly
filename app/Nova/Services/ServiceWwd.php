@@ -28,4 +28,8 @@ class ServiceWwd extends Resource
 
     public static function label() { return 'Блок WWD'; }
     public static function singularLabel() { return 'Блок WWD'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

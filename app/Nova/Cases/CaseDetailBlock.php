@@ -39,4 +39,8 @@ class CaseDetailBlock extends Resource
             Text::make('Sort')->default(0),
         ];
     }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

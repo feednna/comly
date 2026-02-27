@@ -28,4 +28,8 @@ class ServiceAccordionStep extends Resource
 
     public static function label() { return 'Шаги аккордеона'; }
     public static function singularLabel() { return 'Шаг аккордеона'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

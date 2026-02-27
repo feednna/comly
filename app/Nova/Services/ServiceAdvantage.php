@@ -21,7 +21,7 @@ class ServiceAdvantage extends Resource
     {
         return [
             ID::make()->sortable(),
-            BelongsTo::make('Service'),
+            // BelongsTo::make('Service'),
             Text::make('Title'),
             Image::make('Icon', 'icon')
                 ->disk('public') // обязательно public
@@ -42,4 +42,9 @@ class ServiceAdvantage extends Resource
 
     public static function label() { return 'Преимущества'; }
     public static function singularLabel() { return 'Преимущество'; }
+
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

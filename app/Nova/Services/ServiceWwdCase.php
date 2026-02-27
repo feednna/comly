@@ -29,4 +29,8 @@ class ServiceWwdCase extends Resource
 
     public static function label() { return 'Кейс WWD'; }
     public static function singularLabel() { return 'Кейс WWD'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

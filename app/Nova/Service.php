@@ -10,6 +10,8 @@ use App\Models\Services\ServicePrice;
 use App\Models\Services\ServiceStandard;
 use App\Models\Services\ServiceTech;
 use App\Models\Services\ServiceWwd;
+use App\Models\Bitrix\Task;
+
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Slug;
 use Laravel\Nova\Fields\Text;
@@ -17,7 +19,6 @@ use Laravel\Nova\Fields\Boolean;
 use Illuminate\Http\Request;
 use Laravel\Nova\Fields\Image;
 use Laravel\Nova\Fields\HasMany;
-
 
 
 class Service extends Resource
@@ -65,14 +66,45 @@ class Service extends Resource
                     }
                     return [];
                 }),
-//            HasMany::make('Advantages', 'advantages', ServiceAdvantage::class),
-//            HasMany::make('Techs', 'techs', ServiceTech::class),
-//            HasMany::make('Accordion Steps', 'accordionSteps', ServiceAccordionStep::class),
-//            HasMany::make('Accordions', 'accordions', ServiceAccordion::class),
-//            HasMany::make('Standards', 'standards', ServiceStandard::class),
-//            HasMany::make('Prices', 'prices', ServicePrice::class),
-//            HasMany::make('Cooperations', 'cooperations', ServiceCooperation::class),
-//            HasMany::make('WWDBlocks', 'wwdBlocks', ServiceWwd::class),
+            HasMany::make('Преимущества (мелкий блок)', 'advantages', \App\Nova\Services\ServiceAdvantage::class),
+
+            HasMany::make('Технологический стек', 'techs', \App\Nova\Services\ServiceTech::class),
+            // ->canSee(function ($request)
+            //  {return $this->techs()->exists();})
+            
+
+            HasMany::make('Аккордеон', 'accordions', \App\Nova\Services\ServiceAccordion::class),
+            // ->canSee(function ($request) {return $this->accordions()->exists();})
+            
+            HasMany::make('Accordion Steps', 'accordionSteps', \App\Nova\Services\ServiceAccordionStep::class)->canSee(function ($request) {
+                return $this->accordions()->exists();
+            }),
+            HasMany::make('Стандарты', 'standards', \App\Nova\Services\ServiceStandard::class),
+            // ->canSee(function ($request) {return $this->standards()->exists();}),
+
+            HasMany::make('Цены', 'prices', \App\Nova\Services\ServicePrice::class),
+            // ->canSee(function ($request) {return $this->prices()->exists();}),
+
+            // HasMany::make('Prices', 'prices', \App\Nova\Services\ServicePrice::class),
+            // ->canSee(function ($request) {return $this->prices()->exists();}),
+
+            HasMany::make('Варианты сотрудничества', 'cooperations', \App\Nova\Services\ServiceCooperation::class),
+            // ->canSee(function ($request) {return $this->cooperations()->exists(); }),
+
+            HasMany::make('Что мы можем', 'wwdBlocks', \App\Nova\Services\ServiceWwd::class),
+
+            HasMany::make('Кейсы (слайдер)', 'serviceWwdCase', \App\Nova\Services\ServiceWwdCase::class),
+
+            HasMany::make('Задачи (карточки)', 'tasks', \App\Nova\Bitrix\Task::class),
+
+            HasMany::make('Подход к работам ', 'advantageCard', \App\Nova\Bitrix\AdvantageCard::class),
+
+            // HasMany::make('AdvantageItem', 'advantageItem', \App\Nova\Bitrix\AdvantageItem::class)  
+            //  ->canSee(function ($request) {return $this->advantageCard()->exists();}),
+
+            HasMany::make('Преимущества (большой блок с лого)', 'supportAdvantage', \App\Nova\Support\SupportAdvantage::class),
+                        
+            HasMany::make('Задачи (список с анимацией)', 'supportCover', \App\Nova\Support\SupportCover::class),
         ];
     }
     public static function label() { return 'Услуги'; }

@@ -38,18 +38,21 @@ class ServiceCooperation extends Resource
             Textarea::make('Content')
                 ->alwaysShow()
                 ->resolveUsing(function ($value) {
-                    // для отображения в админке красиво
-                    return is_array($value)
-                        ? json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
-                        : $value;
+                    return is_array($value) ? json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $value;
                 })
                 ->fillUsing(function ($request, $model, $attribute, $requestAttribute) {
-                    $model->$attribute = $request->get($requestAttribute);
+                    $input = $request->get($requestAttribute);
+                    $model->$attribute = is_string($input) ? $input : json_encode($input, JSON_UNESCAPED_UNICODE);
                 }),
+
 
         ];
     }
 
     public static function label() { return 'Модели сотрудничества'; }
     public static function singularLabel() { return 'Модель сотрудничества'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

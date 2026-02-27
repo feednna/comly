@@ -1,11 +1,20 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import Tag from '@/components/elements/tag.vue'
 
-const props = defineProps([
-    'title',
-    'description',
-    'tags'
-])
+const props = defineProps<{
+    title: string
+    description?: string
+    tags?: string[] | string
+}>()
+
+const tagsArray = computed(() => {
+  if (!props.tags) return []
+  if (typeof props.tags === 'string') {
+    return props.tags.split(',').map(t => t.trim()).filter(Boolean)
+  }
+  return props.tags
+})
 </script>
 
 <template>
@@ -14,11 +23,12 @@ const props = defineProps([
   <div class="card-tech__content">
     <p class="card-tech__description" v-if="description">{{description}}</p>
     <div class="card-tech__tags">
-      <Tag v-for="(t, idx) in tags" :text="t" :key="idx"/>
+      <Tag v-for="(t, idx) in tagsArray" :text="t" :key="idx"/>
     </div>
   </div>
 </div>
 </template>
+
 
 <style lang="sass">
 @use '~/sass/styles/color'

@@ -28,4 +28,8 @@ class DataMain extends Resource
 
     public static function label() { return 'Главный блок'; }
     public static function singularLabel() { return 'Главный блок'; }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }

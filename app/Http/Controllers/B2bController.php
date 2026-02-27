@@ -22,12 +22,13 @@ class B2bController extends Controller
     {
         $advantages = ServiceAdvantage::all()->map(function($adv) {
             return [
+                'service_id' => $adv->service_id,
                 'title' => $adv->title,
                 'icon' => $adv->icon ? asset('storage/' . $adv->icon) : null,
                 'description' => $adv->description,
             ];
         });
-//dd($advantages);
+// dd($advantages);
         $accordionSteps = ServiceAccordionStep::all()->map(function($item) {
             return [
                 'data' => [
@@ -48,6 +49,7 @@ class B2bController extends Controller
 
         $techCards = ServiceTech::all()->map(function($tech) {
             return [
+                'service_id' => $tech->service_id,
                 'title' => $tech->title,
                 'tags' => array_map('trim', explode(',', $tech->tags)),
                 'description' => $tech->description

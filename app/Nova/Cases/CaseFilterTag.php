@@ -27,4 +27,8 @@ class CaseFilterTag extends Resource
             Boolean::make('Active')->default(true),
         ];
     }
+    public static function availableForNavigation(Request $request)
+    {
+        return false;
+    }
 }
